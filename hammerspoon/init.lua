@@ -1,13 +1,12 @@
-local alert         = require "hs.alert"
-local hotkey        = require "hs.hotkey"
-local layouts       = require "rpa.utils.layouts"
-local monitors      = require "rpa.utils.monitors"
-local move          = require "rpa.utils.move"
-local pathwatcher   = require "hs.pathwatcher"
-local screen        = require "hs.screen"
+local alert = require "hs.alert"
+local hotkey = require "hs.hotkey"
+local layouts = require "rpa.utils.layouts"
+local monitors = require "rpa.utils.monitors"
+local move = require "rpa.utils.move"
+local pathwatcher = require "hs.pathwatcher"
+local screen = require "hs.screen"
 local screenwatcher = require "hs.screen.watcher"
-local window        = require "hs.window"
-
+local window = require "hs.window"
 
 -- Startup options -------------------------------------------------------------
 
@@ -40,28 +39,36 @@ pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfigAuto):start()
 
 ----- Handle screen changes ----------------------------------------------------
 function handleScreenChanges()
+  print("Screen configuration changed; reflowing layouts…")
   local screens = monitors.screensWestToEast()
 
   if #screens == 1 then
     local frame = screens[1]:fullFrame()
 
-    if frame.w == 2560 and frame.h == 1440 then
+    if frame.w == iMacWidth and frame.h == iMacHeight then
+      print("Detected iMac; applying layout.")
       layouts.doLayoutImac()
     else
+      print("Detected single screen; applying laptop-only layout.")
       layouts.doLayoutLaptopOnly()
     end
   elseif #screens == 2 then
+    print("Detected two screens; applying layout.")
     if thunderboltDisplays then
+      print("Detected Thunderbolt display; applying layout.")
       layouts.doLayoutWithThunderboltDisplay()
     elseif monitor4k and monitor4k:name() == "LG HDR 4K" then
+      print("Detected 4K display; applying layout.")
       layouts.doLayoutWith4kDisplay()
     elseif tv then
+      print("Detected TV; applying layout.")
       layouts.doLayoutWithTv()
     end
   elseif #screens == 3 then
+    print("Detected three screens; applying layout.")
     layouts.doLayoutWithTwoThunderboltDisplays()
   else
-    -- For other, unrecognized screens, leave all windows on main laptop screen
+    print("Detected unrecognized screen configuration; applying laptop-only layout.")
     layouts.doLayoutLaptopOnly()
   end
 end

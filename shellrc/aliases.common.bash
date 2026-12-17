@@ -96,3 +96,6 @@ alias nvmlsr='nvm ls-remote | ag "$latestnodeversionregex"'
 alias nvmu='nvm uninstall'
 alias restore-npmrc='mv ~/.npmrc.bak ~/.npmrc'
 alias yr='yarn run'
+
+# ----------[ OP secrets ]------------------------------------------------------
+alias opsi='eval "$(op signin)"'
